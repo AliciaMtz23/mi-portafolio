@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useIdioma } from './i18n'
-import { recurso } from './rutas'
+import { SOBRE_MI, inicio, recurso } from './rutas'
 
 // Cuanto se inclina la foto, en grados, en cada eje.
 const INCLINACION = 12
@@ -56,17 +56,17 @@ function Hero() {
 
         <div className="flex flex-wrap items-center gap-6">
           <a
-            href="#contacto"
+            href={inicio('#contacto')}
             className="rounded-card bg-accent px-8 py-4 text-sm font-bold tracking-widest text-bg uppercase transition-opacity duration-150 ease-in hover:opacity-85"
           >
             {t.ctaContacto}
           </a>
 
           <a
-            href="#experiencia"
+            href={SOBRE_MI}
             className="font-medium tracking-wide text-ink underline decoration-accent/45 decoration-1 underline-offset-4 transition-colors duration-150 ease-in hover:text-accent hover:decoration-accent"
           >
-            {t.ctaProyectos}
+            {t.ctaSobreMi}
           </a>
         </div>
       </div>

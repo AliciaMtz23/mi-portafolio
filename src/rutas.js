@@ -12,3 +12,24 @@
 export function recurso(ruta) {
   return import.meta.env.BASE_URL.replace(/\/$/, '') + ruta
 }
+
+// El sitio tiene dos paginas de verdad, cada una con su HTML:
+//   index.html      la principal
+//   sobre-mi.html   Sobre mi
+//
+// Los enlaces del menu apuntan a secciones de la principal. Desde la
+// principal basta con el ancla ('#contacto'): el navegador se desplaza sin
+// recargar. Desde Sobre mi hay que dar la ruta completa, porque '#contacto'
+// buscaria una seccion que en esa pagina no existe.
+export function inicio(ancla = '') {
+  return enPaginaPrincipal() ? ancla : import.meta.env.BASE_URL + ancla
+}
+
+export function enPaginaPrincipal() {
+  if (typeof window === 'undefined') return true
+  return !window.location.pathname.endsWith(PAGINA_SOBRE_MI)
+}
+
+const PAGINA_SOBRE_MI = 'sobre-mi.html'
+
+export const SOBRE_MI = recurso('/' + PAGINA_SOBRE_MI)

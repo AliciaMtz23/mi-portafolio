@@ -10,6 +10,7 @@ export const textos = {
       ', ingeniera en sistemas. Construyo software de principio a fin y coordino los proyectos que lo rodean.',
     navInicio: 'Inicio',
     navProyectos: 'Experiencia',
+    navSobreMi: 'Sobre mí',
     navEducacion: 'Educación',
     navContacto: 'Contacto',
     cvEnlace: 'Curriculum vitae',
@@ -24,8 +25,18 @@ export const textos = {
     descripcion:
       'Ingeniera en Sistemas Computacionales con especialidad en Ciencia de Datos e Inteligencia Artificial. Desarrollo web full-stack, modelos de visión por computadora y sistemas embebidos. Desde enero de 2026 llevo project management en Cables y Tecnología (CABYTEC).',
     ctaContacto: 'Contáctame',
-    ctaProyectos: 'Ver experiencia →',
+    ctaSobreMi: 'Sobre mí →',
     fotoAlt: 'Alicia Martínez sosteniendo su título de Ingeniería en Sistemas Computacionales',
+
+    // Sobre mi (pagina aparte: sobre-mi.html)
+    sobreMiTitulo: 'Sobre mí',
+    sobreMiAreas: 'A qué me dedico',
+    sobreMiCamino: 'Mi camino',
+    sobreMiHerramientas: 'Con qué trabajo',
+    sobreMiCierreTitulo: '¿Trabajamos juntos?',
+    sobreMiCierreTexto:
+      'Estoy abierta a proyectos y a propuestas de trabajo. Escríbeme y te contesto.',
+    sobreMiVerTrabajo: 'Ver lo que he hecho →',
 
     // Proyectos — en pantalla se titula "Experiencia" (decidido el 2026-11-24).
     // Las claves y los archivos conservan el nombre 'proyectos'.
@@ -53,6 +64,7 @@ export const textos = {
       ', a systems engineer. I build software end to end and coordinate the projects around it.',
     navInicio: 'Home',
     navProyectos: 'Experience',
+    navSobreMi: 'About me',
     navEducacion: 'Education',
     navContacto: 'Contact',
     cvEnlace: 'Résumé',
@@ -67,8 +79,18 @@ export const textos = {
     descripcion:
       'Computer Systems Engineer specialized in Data Science and Artificial Intelligence. Full-stack web development, computer vision models and embedded systems. Since January 2026 I handle project management at Cables y Tecnología (CABYTEC).',
     ctaContacto: 'Get in touch',
-    ctaProyectos: 'View experience →',
+    ctaSobreMi: 'About me →',
     fotoAlt: 'Alicia Martínez holding her Computer Systems Engineering degree',
+
+    // Sobre mi (pagina aparte: sobre-mi.html)
+    sobreMiTitulo: 'About me',
+    sobreMiAreas: 'What I do',
+    sobreMiCamino: 'How I got here',
+    sobreMiHerramientas: 'What I work with',
+    sobreMiCierreTitulo: 'Want to work together?',
+    sobreMiCierreTexto:
+      "I'm open to projects and job offers. Drop me a line and I'll get back to you.",
+    sobreMiVerTrabajo: 'See what I have built →',
 
     // Proyectos — se titula "Experience" en pantalla
     proyectosTitulo: 'Experience',

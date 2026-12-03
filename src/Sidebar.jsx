@@ -9,8 +9,10 @@ import {
   IconoDisquete,
   IconoMenu,
   IconoCerrar,
+  IconoPersona,
 } from './IconosPixel'
 import { CV } from './data/educacion'
+import { SOBRE_MI, inicio } from './rutas'
 
 const redes = [
   {
@@ -38,10 +40,11 @@ function Sidebar() {
   const [abierto, setAbierto] = useState(false)
 
   const enlaces = [
-    { href: '#inicio', texto: t.navInicio, Icono: IconoCasa },
-    { href: '#experiencia', texto: t.navProyectos, Icono: IconoMaletin },
-    { href: '#educacion', texto: t.navEducacion, Icono: IconoLibro },
-    { href: '#contacto', texto: t.navContacto, Icono: IconoSobre },
+    { href: inicio('#inicio'), texto: t.navInicio, Icono: IconoCasa },
+    { href: inicio('#experiencia'), texto: t.navProyectos, Icono: IconoMaletin },
+    { href: SOBRE_MI, texto: t.navSobreMi, Icono: IconoPersona },
+    { href: inicio('#educacion'), texto: t.navEducacion, Icono: IconoLibro },
+    { href: inicio('#contacto'), texto: t.navContacto, Icono: IconoSobre },
   ]
 
   const controles = (
@@ -53,7 +56,7 @@ function Sidebar() {
       {/* Barra superior — solo movil */}
       <div className="fixed top-0 right-0 left-0 z-50 flex h-14 items-center justify-between border-b border-line bg-bg px-4 lg:hidden">
         <a
-          href="#inicio"
+          href={inicio('#inicio')}
           className="flex items-center gap-2 font-mono font-bold text-ink-strong"
         >
           <IconoDisquete className="h-5 w-5 shrink-0" /> alicia.dev
@@ -93,7 +96,7 @@ function Sidebar() {
       >
         <div className="flex items-center justify-between">
           <a
-            href="#inicio"
+            href={inicio('#inicio')}
             onClick={() => setAbierto(false)}
             className="flex items-center gap-2 font-mono text-lg font-bold text-ink-strong"
           >
