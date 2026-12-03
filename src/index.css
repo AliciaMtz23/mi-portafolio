@@ -1,1 +1,203 @@
 @import "tailwindcss";
+
+/* ---------- Paleta ----------
+   Tema oscuro unico: la version clara se retiro el 2026-11-24 a peticion
+   de la usuaria. Estos son exactamente los tonos que antes vivian en el
+   bloque :root[data-theme='dark'], ahora promovidos a valores por
+   defecto. Ya no hay atributo data-theme ni consulta
+   prefers-color-scheme: la pagina se ve igual en cualquier sistema.
+
+   El acento es el color-3 de la paleta rosa original (#fdcae1), que
+   sobre el fondo ciruela da 11.4:1. */
+
+@theme {
+  /* Superficies */
+  --color-bg: #2a1c23;
+  --color-bg-alt: #1e1319;
+  --color-card: #352430;
+  --color-card-border: #4d3542;
+  --color-line: #4d3542;
+  --color-tag: #3e2b36;
+
+  /* Formas organicas detras de la foto del hero.
+     Lila, rosa y beige: con tres rosas se funden en una sola mancha. */
+  --color-blob-1: #574670;
+  --color-blob-2: #6d455e;
+  --color-blob-3: #554b39;
+
+  /* Texto */
+  --color-ink: #f2dce5;
+  --color-ink-strong: #fff5f9;
+  --color-ink-muted: #c9a6b5;
+
+  /* Acento */
+  --color-accent: #fdcae1;
+
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'DM Sans', Avenir, Helvetica, Arial, sans-serif;
+  --font-mono: Menlo, Consolas, 'Courier New', monospace;
+
+  /* Otros */
+  --radius-card: 8px;
+  --sidebar-width: 260px;
+  --shadow-card:
+    0px 4px 7px rgba(0, 0, 0, 0.35),
+    0px 2px 2px rgba(0, 0, 0, 0.35),
+    0px 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Avisa al navegador para que pinte en oscuro los controles nativos:
+   barras de scroll, campos de formulario, menus contextuales. */
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-ink-strong);
+}
+/* ---------- Foto 3D del hero ----------
+   PNG recortado con transparencia: sin marco, sin borde y sin sombras.
+   El borde inferior se desvanece porque el recorte corta en seco.
+
+   Sobre los movimientos: hay tres a la vez y NO pueden compartir
+   propiedad. El tilt del cursor usa `transform`; la entrada y la
+   flotacion usan `translate`, que es una propiedad independiente y
+   COMPONE con transform en vez de sobrescribirlo. Ademas van en
+   elementos distintos (.foto-escena / .foto-grupo) para que las dos
+   animaciones de translate tampoco choquen entre si. */
+
+@keyframes foto-aparecer {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes foto-flotar {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+.foto-escena {
+  position: relative;
+  perspective: 1100px;
+  /* Entrada: aparece subiendo. `both` mantiene el estado inicial
+     antes de arrancar y el final al terminar. */
+  animation: foto-aparecer 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.foto-grupo {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Flotacion en bucle. Empieza cuando la entrada ya termino. */
+  animation: foto-flotar 6s ease-in-out 0.9s infinite;
+}
+
+/* Siguiendo al cursor la respuesta es casi inmediata; al salir, el
+   regreso al centro si es suave. Y mientras interactuas, la flotacion
+   estorba, asi que se pausa. */
+.foto-grupo:hover {
+  transition-duration: 0.08s;
+  animation-play-state: paused;
+}
+
+/* Resplandor detras de la figura, en otro plano Z */
+.foto-glow {
+  position: absolute;
+  inset: 8% -4% 0 -4%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--color-accent),
+    transparent 70%
+  );
+  opacity: 0.28;
+  filter: blur(55px);
+  transform: translateZ(-120px);
+  transition: opacity 0.45s ease;
+}
+
+.foto-grupo:hover .foto-glow {
+  opacity: 0.42;
+}
+
+.foto-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-escena,
+  .foto-grupo {
+    animation: none;
+  }
+
+  .foto-grupo {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Formas organicas y etiquetas del hero ----------
+   Van dentro de .foto-grupo, asi que heredan el tilt del cursor. Cada
+   una vive a distinta profundidad Z: al inclinarse, se desplazan a
+   distinta velocidad y eso es lo que da la sensacion de capas. */
+
+.foto-blob {
+  position: absolute;
+  z-index: -1;
+  /* El truco del blob: 8 radios distintos deforman el circulo. */
+  border-radius: 62% 38% 46% 54% / 54% 46% 54% 46%;
+}
+
+.foto-blob-1 {
+  inset: -6% -4% 34% 30%;
+  background: var(--color-blob-1);
+  opacity: 0.85;
+  transform: translateZ(-150px);
+}
+
+.foto-blob-2 {
+  inset: 30% 26% -6% -12%;
+  background: var(--color-blob-2);
+  border-radius: 38% 62% 57% 43% / 43% 38% 62% 57%;
+  opacity: 0.9;
+  transform: translateZ(-115px);
+}
+
+.foto-blob-3 {
+  inset: 20% -12% 30% 52%;
+  background: var(--color-blob-3);
+  border-radius: 48% 52% 40% 60% / 60% 44% 56% 40%;
+  opacity: 0.8;
+  transform: translateZ(-80px);
+}

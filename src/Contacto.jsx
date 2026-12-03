@@ -1,41 +1,55 @@
-import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa6"
+import { FaLinkedin, FaGithub } from 'react-icons/fa6'
+import { IconoSobre } from './IconosPixel'
+import { useIdioma } from './i18n'
+
+const redes = [
+  {
+    nombre: 'Email',
+    href: 'mailto:rosaaliciame23@gmail.com',
+    Icono: IconoSobre,
+    externo: false,
+  },
+  {
+    nombre: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/rosa-alicia-martinez-estrada/',
+    Icono: FaLinkedin,
+    externo: true,
+  },
+  {
+    nombre: 'GitHub',
+    href: 'https://github.com/AliciaMtz23',
+    Icono: FaGithub,
+    externo: true,
+  },
+]
 
 function Contacto() {
+  const { t } = useIdioma()
+
   return (
-    <section id="contacto" className="py-24 px-6 max-w-4xl mx-auto">
-      <h2 className="text-4xl font-bold text-zinc-900 mb-4">Contáctame</h2>
-      <p className="text-zinc-500 text-lg mb-10">
-        ¿Tienes un proyecto en mente? Encuéntrame en mis redes.
+    <section id="contacto" className="mx-auto max-w-5xl px-6 py-20">
+      <h2 className="mb-2 text-[1.6rem] font-semibold sm:text-[2rem]">
+        {t.contactoTitulo}
+      </h2>
+      <p className="mb-8 text-ink-muted">
+        {t.contactoIntro}
       </p>
 
-      <div className="flex flex-wrap gap-4">
-
-        
-        <a  href="mailto:rosaaliciame23@gmail.com"
-          className="flex items-center gap-3 border border-zinc-200 text-zinc-700 font-medium px-6 py-3 rounded-full hover:border-orange-400 transition-colors"
-        >
-          <FaEnvelope /> Email
-        </a>
-
-        
-        <a  href="https://www.linkedin.com/in/rosa-alicia-martinez-estrada/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 border bordmailto:tu@email.comer-zinc-200 text-zinc-700 font-medium px-6 py-3 rounded-full hover:border-orange-400 transition-colors"
-        >
-          <FaLinkedin /> LinkedIn
-        </a>
-
-        
-        <a  href="https://github.com/AliciaMtz23"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 border border-zinc-200 text-zinc-700 font-medium px-6 py-3 rounded-full hover:border-orange-400 transition-colors"
-        >
-          <FaGithub /> GitHub
-        </a>
-
-      </div>
+      <ul className="flex list-none flex-wrap gap-3 p-0">
+        {redes.map(({ nombre, href, Icono, externo }) => (
+          <li key={nombre}>
+            <a
+              href={href}
+              {...(externo
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+              className="flex items-center gap-2.5 rounded-card border-2 border-card-border bg-card px-5 py-2.5 font-medium text-ink transition-colors duration-150 ease-in hover:border-accent hover:text-accent"
+            >
+              <Icono aria-hidden="true" /> {nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

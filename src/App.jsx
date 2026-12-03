@@ -1,19 +1,21 @@
-import Navbar from './Navbar'
+import { IdiomaProvider } from './IdiomaProvider'
+import Sidebar from './Sidebar'
 import Hero from './Hero'
 import Proyectos from './Proyectos'
+import Educacion from './Educacion'
 import Contacto from './Contacto'
-import './index.css'
 
 function App() {
   return (
-    <div className="app">
-      <Navbar />
-      <main>
+    <IdiomaProvider>
+      <Sidebar />
+      <main className="pt-14 lg:pt-0 lg:pl-[var(--sidebar-width)]">
         <Hero />
         <Proyectos />
+        <Educacion />
         <Contacto />
       </main>
-    </div>
+    </IdiomaProvider>
   )
 }
 
