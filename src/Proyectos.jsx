@@ -1,3 +1,5 @@
+import { FaGithub } from 'react-icons/fa6'
+import { IconoEnlaceExterno } from './IconosPixel'
 import { proyectos } from './data/proyectos'
 import { useIdioma, tr } from './i18n'
 import { iconoDe } from './iconosTecnologias'
@@ -66,15 +68,18 @@ function Proyectos() {
               )}
 
               {(p.github || p.demo) && (
-                <div className="flex items-center gap-5 text-sm">
+                <div className="flex items-center gap-4 text-sm">
                   {p.demo && (
                     <a
                       href={p.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-accent underline decoration-accent/45 decoration-1 underline-offset-[3px] transition-colors duration-150 ease-in hover:decoration-accent"
+                      className="group flex items-center gap-1.5 font-medium text-accent"
                     >
-                      Demo
+                      <IconoEnlaceExterno aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      <span className="underline decoration-accent/45 decoration-1 underline-offset-[3px] transition-colors duration-150 ease-in group-hover:decoration-accent">
+                        Demo
+                      </span>
                     </a>
                   )}
                   {p.github && (
@@ -82,9 +87,12 @@ function Proyectos() {
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-accent underline decoration-accent/45 decoration-1 underline-offset-[3px] transition-colors duration-150 ease-in hover:decoration-accent"
+                      className="group flex items-center gap-1.5 font-medium text-accent"
                     >
-                      Source
+                      <FaGithub aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      <span className="underline decoration-accent/45 decoration-1 underline-offset-[3px] transition-colors duration-150 ease-in group-hover:decoration-accent">
+                        Source
+                      </span>
                     </a>
                   )}
                 </div>
