@@ -1,0 +1,57 @@
+# Publica el portafolio en GitHub Pages en cada push a main.
+#
+# Para activarlo, una sola vez: en GitHub, Settings -> Pages -> Source,
+# elige "GitHub Actions". Despues de eso el sitio queda en
+# https://aliciamtz23.github.io/mi-portafolio/ y se actualiza solo.
+
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos pushes seguidos, deja terminar el despliegue en curso y
+# encola solo el ultimo.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          # Tiene que coincidir con el nombre del repositorio.
+          VITE_BASE: /mi-portafolio/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -1,3 +1,5 @@
+import { recurso } from '../rutas'
+
 // Cada objeto es una tarjeta de la seccion Educacion.
 //
 //   id           numero unico, no se muestra (solo lo usa React como key)
@@ -60,4 +62,4 @@ export const educacion = [
 ]
 
 // Ruta del CV dentro de /public. Cambia aqui el nombre si usas otro archivo.
-export const CV = '/cv-alicia-martinez.pdf'
+export const CV = recurso('/cv-alicia-martinez.pdf')

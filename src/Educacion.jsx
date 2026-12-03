@@ -1,5 +1,6 @@
 import { IconoEnlaceExterno, IconoDescargar } from './IconosPixel'
 import { educacion, CV } from './data/educacion'
+import { recurso } from './rutas'
 import { useIdioma, tr } from './i18n'
 
 function Educacion() {
@@ -58,7 +59,7 @@ function Educacion() {
       <div className="mt-12 flex flex-col gap-4 rounded-card border-2 border-card-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <img
-            src="/icono-cv.png"
+            src={recurso('/icono-cv.png')}
             alt=""
             aria-hidden="true"
             width="512"

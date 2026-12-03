@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useIdioma } from './i18n'
+import { recurso } from './rutas'
 
 // Cuanto se inclina la foto, en grados, en cada eje.
 const INCLINACION = 12
@@ -83,7 +84,7 @@ function Hero() {
           <div aria-hidden="true" className="foto-blob foto-blob-3" />
           <div aria-hidden="true" className="foto-glow" />
           <img
-            src="/alicia-titulo.png"
+            src={recurso('/alicia-titulo.png')}
             alt={t.fotoAlt}
             width="900"
             height="1600"
