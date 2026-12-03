@@ -32,6 +32,7 @@ export const textos = {
     sobreMiTitulo: 'Sobre mí',
     sobreMiAreas: 'A qué me dedico',
     sobreMiCamino: 'Mi camino',
+    sobreMiPersonal: 'Fuera del código',
     sobreMiHerramientas: 'Con qué trabajo',
     sobreMiCierreTitulo: '¿Trabajamos juntos?',
     sobreMiCierreTexto:
@@ -86,6 +87,7 @@ export const textos = {
     sobreMiTitulo: 'About me',
     sobreMiAreas: 'What I do',
     sobreMiCamino: 'How I got here',
+    sobreMiPersonal: 'Outside the code',
     sobreMiHerramientas: 'What I work with',
     sobreMiCierreTitulo: 'Want to work together?',
     sobreMiCierreTexto:

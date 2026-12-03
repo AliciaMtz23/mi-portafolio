@@ -1,7 +1,14 @@
 // Contenido de la pagina Sobre mi. El nombre del archivo NO es SobreMi.jsx
 // a proposito: Windows no distingue mayusculas de minusculas y chocaria con
 // el punto de entrada entrada-sobre-mi.jsx si se llamaran igual.
-import { intro, segundoParrafo, areas, camino, herramientas } from './data/sobremi'
+import {
+  intro,
+  segundoParrafo,
+  areas,
+  camino,
+  personal,
+  herramientas,
+} from './data/sobremi'
 import { iconoDe } from './iconosTecnologias'
 import { useIdioma, tr } from './i18n'
 import { inicio } from './rutas'
@@ -75,6 +82,36 @@ function SobreMi() {
           ))}
         </ol>
       </section>
+
+      {/* Fuera del codigo. No se renderiza si la lista esta vacia. */}
+      {personal.length > 0 && (
+        <section className="mb-16">
+          <h2 className="mb-8 text-[1.4rem] font-semibold sm:text-[1.7rem]">
+            {t.sobreMiPersonal}
+          </h2>
+          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+            {personal.map((p) => {
+              const Icono = p.icono ? iconoDe(p.icono) : null
+              return (
+                <li
+                  key={p.id}
+                  className="rounded-card border-2 border-card-border bg-card p-5"
+                >
+                  {Icono && (
+                    <Icono aria-hidden="true" className="mb-3 text-2xl text-accent" />
+                  )}
+                  <h3 className="mb-2 font-semibold text-ink-strong">
+                    {tr(p, 'titulo', idioma)}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-muted">
+                    {tr(p, 'texto', idioma)}
+                  </p>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* Con que trabajo */}
       <section className="mb-16">
