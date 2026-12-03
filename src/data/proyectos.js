@@ -16,6 +16,19 @@
 
 export const proyectos = [
   {
+    id: 5,
+    anio: 2026,
+    titulo: 'Almacén — Control de inventario con Odoo',
+    titulo_en: 'Warehouse — Odoo inventory control',
+    descripcion:
+      'Consola para tablet que registra los retiros de almacén directamente en Odoo vía JSON-RPC: transferencias pendientes por tipo de operación, consulta de existencias por lote, firma en pantalla y acceso con PIN cifrado.',
+    descripcion_en:
+      'Tablet console that posts warehouse withdrawals straight into Odoo over JSON-RPC: pending transfers by operation type, stock lookup by lot, on-screen signature and encrypted PIN access.',
+    tecnologias: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Express', 'Odoo'],
+    github: 'https://github.com/AliciaMtz23/Control_de_inventario',
+    demo: '',
+  },
+  {
     id: 1,
     anio: 2025,
     titulo: 'Pet Classification with ResNet-18',
