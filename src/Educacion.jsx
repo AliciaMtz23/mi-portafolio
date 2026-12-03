@@ -1,7 +1,5 @@
-import { IconoEnlaceExterno } from './IconosPixel'
-// CV desactivado: para reactivarlo vuelve a importar FaDownload aqui
-import { educacion } from './data/educacion'
-// ...y CV desde './data/educacion' aqui
+import { IconoEnlaceExterno, IconoDescargar } from './IconosPixel'
+import { educacion, CV } from './data/educacion'
 import { useIdioma, tr } from './i18n'
 
 function Educacion() {
@@ -57,10 +55,6 @@ function Educacion() {
         ))}
       </ol>
 
-      {/* ---- CV desactivado temporalmente. Para reactivarlo: quita este
-           comentario y el cierre de mas abajo, restaura los imports de
-           FaDownload y CV, y vuelve a poner los asteriscos del comentario
-           interno marcado con guiones bajos. ----
       <div className="mt-12 flex flex-col gap-4 rounded-card border-2 border-card-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <img
@@ -90,17 +84,16 @@ function Educacion() {
             <IconoEnlaceExterno className="h-3.5 w-3.5" />
           </a>
 
-          {/_ download hace que el navegador lo guarde en vez de abrirlo _/}
+          {/* download hace que el navegador lo guarde en vez de abrirlo */}
           <a
             href={CV}
             download
             className="inline-flex items-center gap-2 rounded-card border-2 border-card-border px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-in hover:border-accent hover:text-accent"
           >
-            <FaDownload aria-hidden="true" /> {t.cvDescargar}
+            <IconoDescargar /> {t.cvDescargar}
           </a>
         </div>
       </div>
-      ---- */}
     </section>
   )
 }

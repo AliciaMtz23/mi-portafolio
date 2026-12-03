@@ -7,7 +7,7 @@ export const textos = {
     // Sidebar
     bioInicio: 'Soy ',
     bioResto:
-      ', desarrolladora frontend. Construyo experiencias web rápidas y accesibles.',
+      ', ingeniera en sistemas. Construyo software de principio a fin y coordino los proyectos que lo rodean.',
     navInicio: 'Inicio',
     navProyectos: 'Experiencia',
     navEducacion: 'Educación',
@@ -20,9 +20,9 @@ export const textos = {
     // Hero
     saludo: '¡Hola!',
     meLlamo: 'me llamo',
-    lema: 'Convierto ideas en interfaces.',
+    lema: 'Del dato al producto terminado.',
     descripcion:
-      'Ingeniera en Sistemas Computacionales con especialidad en Ciencia de Datos e Inteligencia Artificial. Project management en Cables y Tecnología (CABYTEC) desde enero de 2026.',
+      'Ingeniera en Sistemas Computacionales con especialidad en Ciencia de Datos e Inteligencia Artificial. Desarrollo web full-stack, modelos de visión por computadora y sistemas embebidos. Desde enero de 2026 llevo project management en Cables y Tecnología (CABYTEC).',
     ctaContacto: 'Contáctame',
     ctaProyectos: 'Ver experiencia →',
     fotoAlt: 'Alicia Martínez sosteniendo su título de Ingeniería en Sistemas Computacionales',
@@ -50,7 +50,7 @@ export const textos = {
     // Sidebar
     bioInicio: "I'm ",
     bioResto:
-      ', a frontend developer. I build fast, accessible web experiences.',
+      ', a systems engineer. I build software end to end and coordinate the projects around it.',
     navInicio: 'Home',
     navProyectos: 'Experience',
     navEducacion: 'Education',
@@ -63,9 +63,9 @@ export const textos = {
     // Hero
     saludo: 'Hi!',
     meLlamo: "my name is",
-    lema: 'I turn ideas into interfaces.',
+    lema: 'From raw data to finished product.',
     descripcion:
-      'Computer Systems Engineer specialized in Data Science and Artificial Intelligence. Project management at Cables y Tecnología (CABYTEC) since January 2026.',
+      'Computer Systems Engineer specialized in Data Science and Artificial Intelligence. Full-stack web development, computer vision models and embedded systems. Since January 2026 I handle project management at Cables y Tecnología (CABYTEC).',
     ctaContacto: 'Get in touch',
     ctaProyectos: 'View experience →',
     fotoAlt: 'Alicia Martínez holding her Computer Systems Engineering degree',

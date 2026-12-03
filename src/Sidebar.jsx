@@ -10,8 +10,7 @@ import {
   IconoMenu,
   IconoCerrar,
 } from './IconosPixel'
-// CV desactivado: para reactivarlo restaura
-// import { CV } from './data/educacion'
+import { CV } from './data/educacion'
 
 const redes = [
   {
@@ -150,7 +149,6 @@ function Sidebar() {
           ))}
         </ul>
 
-        {/* ---- Enlace al CV desactivado temporalmente ----
         <a
           href={CV}
           target="_blank"
@@ -159,7 +157,6 @@ function Sidebar() {
         >
           {t.cvEnlace} ↗
         </a>
-        ---- */}
       </aside>
     </>
   )

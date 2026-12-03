@@ -45,6 +45,7 @@ const ICONOS = {
   c: SiCplusplus,
   colab: SiGooglecolab,
   cpp: SiCplusplus,
+  'c++': SiCplusplus,
   css: SiCss,
   css3: SiCss,
   docker: SiDocker,
@@ -81,6 +82,8 @@ const ICONOS = {
   tailwind: SiTailwindcss,
   tailwindcss: SiTailwindcss,
   tensorflow: SiTensorflow,
+  // FreeRTOS no tiene logo en Simple Icons: cae en el icono generico de
+  // codigo, igual que cualquier tecnologia sin marca reconocida.
   // Torchvision no tiene logo propio: es parte del ecosistema PyTorch
   torchvision: SiPytorch,
   typescript: SiTypescript,

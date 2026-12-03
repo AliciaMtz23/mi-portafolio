@@ -42,29 +42,28 @@ export const proyectos = [
   },
   {
     id: 3,
-    anio: 2025,
-    titulo: 'Nombre del proyecto',
-    descripcion: 'Descripcion breve: que hace y para quien.',
-    tecnologias: ['JavaScript'],
-    github: '',
+    anio: 2026,
+    titulo: 'LDR Cars — Sistema de renta de vehículos',
+    titulo_en: 'LDR Cars — Vehicle rental system',
+    descripcion:
+      'Plataforma web de renta de coches con catálogo dinámico, registro de usuarios, reservas, selección de ubicaciones de entrega y panel de administración.',
+    descripcion_en:
+      'Car rental web platform with a dynamic catalog, user registration, bookings, pickup location selection and an admin panel.',
+    tecnologias: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS'],
+    github: 'https://github.com/AliciaMtz23/LDR-Cars',
     demo: '',
   },
   {
     id: 4,
     anio: 2025,
-    titulo: 'Nombre del proyecto',
-    descripcion: 'Descripcion breve: que hace y para quien.',
-    tecnologias: ['HTML', 'CSS'],
-    github: '',
-    demo: '',
-  },
-  {
-    id: 5,
-    anio: 2024,
-    titulo: 'Nombre del proyecto',
-    descripcion: 'Descripcion breve: que hace y para quien.',
-    tecnologias: ['JavaScript', 'API'],
-    github: '',
+    titulo: 'Control de LEDs con ESP32 y FreeRTOS',
+    titulo_en: 'LED control with ESP32 and FreeRTOS',
+    descripcion:
+      'Firmware multitarea que controla cinco LEDs desde un servidor web embebido: prioridades de tareas, sincronización con mutex, cola de comandos y modo RGB animado.',
+    descripcion_en:
+      'Multitasking firmware driving five LEDs from an embedded web server: task priorities, mutex synchronization, a command queue and an animated RGB mode.',
+    tecnologias: ['C++', 'ESP32', 'FreeRTOS', 'Arduino'],
+    github: 'https://github.com/AliciaMtz23/Control-de-LEDs-con-ESP32-y-FreeRTOS',
     demo: '',
   },
 ]
